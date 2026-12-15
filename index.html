@@ -4,48 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="NexTrade Prime Indonesia - Trading Forex, Emas & Crypto di MT5. Spread 0.0 pips, leverage 1:1000, bonus 30%, penarikan instan.">
-    <meta name="keywords" content="forex trading, emas, crypto, mt5, broker Indonesia">
+    <meta name="keywords" content="forex trading, emas, crypto, mt5, broker Indonesia, trading platform">
+    <meta name="theme-color" content="#0a0e27">
     <title>NexTrade Prime Indonesia - Trading Forex & Emas</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
     
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --primary: #d4af37;
+            --primary-light: #f4d03f;
+            --bg-dark: #0a0e27;
+            --bg-darker: #000;
+            --text-light: #e0e0e0;
+            --text-muted: #b8bcc4;
+            --border: rgba(212, 175, 55, 0.2);
+            --shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
         }
         
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-30px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             font-family: 'Inter', sans-serif;
-            background: #0a0e27;
-            color: #e0e0e0;
+            background: var(--bg-dark);
+            color: var(--text-light);
             line-height: 1.6;
         }
         
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
         
         /* Header */
         header {
             background: rgba(10, 14, 39, 0.98);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -65,48 +59,35 @@
             gap: 0.8rem;
             font-weight: 900;
             font-size: 1.3rem;
+            text-decoration: none;
+            color: var(--primary);
         }
         
         .logo-icon {
             width: 40px;
             height: 40px;
-            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
-            color: #0a0e27;
+            color: var(--bg-dark);
             font-weight: 900;
         }
         
-        .logo-text {
-            background: linear-gradient(135deg, #d4af37, #f4d03f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        nav {
-            display: flex;
-            gap: 2rem;
-        }
-        
+        nav { display: flex; gap: 2rem; }
         nav a {
-            color: #b8bcc4;
+            color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.95rem;
             font-weight: 500;
             transition: color 0.3s;
         }
-        
-        nav a:hover {
-            color: #d4af37;
-        }
+        nav a:hover, nav a:focus { color: var(--primary); outline: none; }
         
         .cta-header {
-            background: linear-gradient(135deg, #d4af37, #f4d03f);
-            color: #0a0e27;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--bg-dark);
             padding: 0.75rem 1.5rem;
             border-radius: 6px;
             text-decoration: none;
@@ -115,16 +96,23 @@
             cursor: pointer;
             transition: all 0.3s;
         }
+        .cta-header:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .cta-header:focus { outline: 3px solid var(--primary); outline-offset: 2px; }
         
-        .cta-header:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
         }
+        .nav-toggle:focus { outline: 3px solid var(--primary); outline-offset: 2px; }
         
-        /* Sections */
+        /* Hero */
         section {
             padding: 100px 0;
-            animation: fadeIn 0.8s ease-out;
         }
         
         .hero {
@@ -146,10 +134,7 @@
             pointer-events: none;
         }
         
-        .hero-content {
-            position: relative;
-            z-index: 1;
-        }
+        .hero-content { position: relative; z-index: 1; }
         
         .hero h1 {
             font-size: 4rem;
@@ -158,11 +143,10 @@
             line-height: 1.2;
             margin-bottom: 1.5rem;
             color: #fff;
-            animation: slideIn 0.8s ease-out;
         }
         
         .hero h1 .highlight {
-            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -170,7 +154,7 @@
         
         .hero p {
             font-size: 1.25rem;
-            color: #b8bcc4;
+            color: var(--text-muted);
             max-width: 600px;
             margin-bottom: 2.5rem;
             line-height: 1.8;
@@ -183,16 +167,13 @@
             margin-bottom: 2.5rem;
         }
         
-        .hero-feature {
-            font-size: 0.95rem;
-        }
-        
         .hero-feature .value {
             font-size: 1.8rem;
             font-weight: 900;
-            color: #d4af37;
+            color: var(--primary);
             margin-bottom: 0.5rem;
         }
+        .hero-feature { font-size: 0.95rem; }
         
         .cta-buttons {
             display: flex;
@@ -213,45 +194,27 @@
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #d4af37, #f4d03f);
-            color: #0a0e27;
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--bg-dark);
+            box-shadow: var(--shadow);
         }
-        
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
-        }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-primary:focus { outline: 3px solid var(--text-light); outline-offset: 2px; }
         
         .btn-secondary {
             background: transparent;
-            color: #d4af37;
+            color: var(--text-light);
             border: 2px solid rgba(212, 175, 55, 0.5);
         }
+        .btn-secondary:hover { background: rgba(212, 175, 55, 0.1); }
+        .btn-secondary:focus { outline: 3px solid var(--primary); outline-offset: 2px; }
         
-        .btn-secondary:hover {
-            background: rgba(212, 175, 55, 0.1);
-            border-color: #d4af37;
-        }
-        
-        /* Two-column section */
-        .two-col-section {
+        /* Two Column */
+        .two-col {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 4rem;
             align-items: center;
-        }
-        
-        .two-col-section.reverse {
-            grid-template-columns: 1fr 1fr;
-        }
-        
-        .two-col-section.reverse .content {
-            order: 2;
-        }
-        
-        .two-col-section.reverse .image {
-            order: 1;
         }
         
         .section-title {
@@ -264,16 +227,14 @@
         
         .section-subtitle {
             font-size: 1.1rem;
-            color: #b8bcc4;
+            color: var(--text-muted);
             line-height: 1.8;
             margin-bottom: 2rem;
         }
         
-        .section-alt {
-            background: linear-gradient(135deg, rgba(10, 14, 39, 1) 0%, rgba(26, 31, 58, 0.5) 100%);
-        }
+        .section-alt { background: linear-gradient(135deg, rgba(10, 14, 39, 1) 0%, rgba(26, 31, 58, 0.5) 100%); }
         
-        /* Icon grid */
+        /* Icon Grid */
         .icon-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -282,34 +243,21 @@
         
         .icon-card {
             background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--border);
             padding: 2rem;
             border-radius: 12px;
             text-align: center;
             transition: all 0.3s;
         }
-        
         .icon-card:hover {
             background: rgba(212, 175, 55, 0.15);
             transform: translateY(-5px);
             border-color: rgba(212, 175, 55, 0.4);
         }
         
-        .icon-card-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .icon-card h4 {
-            color: #d4af37;
-            font-size: 1.1rem;
-            margin-bottom: 0.8rem;
-        }
-        
-        .icon-card p {
-            color: #b8bcc4;
-            font-size: 0.95rem;
-        }
+        .icon-card-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .icon-card h4 { color: var(--primary); font-size: 1.1rem; margin-bottom: 0.8rem; }
+        .icon-card p { color: var(--text-muted); font-size: 0.95rem; }
         
         /* Stats */
         .stats-grid {
@@ -318,31 +266,42 @@
             gap: 2rem;
         }
         
-        .stat-card {
-            text-align: center;
-            padding: 2rem;
-        }
-        
+        .stat-card { text-align: center; padding: 2rem; }
         .stat-number {
             font-size: 2.5rem;
             font-weight: 900;
             font-family: 'Poppins', sans-serif;
-            color: #d4af37;
+            color: var(--primary);
             margin-bottom: 0.5rem;
         }
+        .stat-label { color: var(--text-muted); font-size: 1rem; }
         
-        .stat-label {
-            color: #b8bcc4;
-            font-size: 1rem;
+        /* FAQ */
+        .faq-item {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
         }
+        .faq-item:hover { background: rgba(212, 175, 55, 0.1); border-color: rgba(212, 175, 55, 0.3); }
+        .faq-question { font-weight: 600; color: var(--primary); font-size: 1.1rem; }
+        .faq-answer {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            line-height: 1.8;
+            display: none;
+        }
+        .faq-item.active .faq-answer { display: block; }
         
         /* CTA Section */
         .cta-section {
-            background: linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%);
+            background: linear-gradient(135deg, #1a1f3a 0%, var(--bg-dark) 100%);
             text-align: center;
             padding: 100px 0;
         }
-        
         .cta-section h2 {
             font-size: 2.5rem;
             font-weight: 900;
@@ -350,16 +309,11 @@
             margin-bottom: 1rem;
             color: #fff;
         }
-        
-        .cta-section p {
-            font-size: 1.1rem;
-            color: #b8bcc4;
-            margin-bottom: 2.5rem;
-        }
+        .cta-section p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; }
         
         /* Footer */
         footer {
-            background: #000;
+            background: var(--bg-darker);
             border-top: 1px solid rgba(212, 175, 55, 0.15);
             padding: 4rem 0 2rem;
         }
@@ -371,34 +325,12 @@
             margin-bottom: 2rem;
         }
         
-        .footer-col h4 {
-            color: #d4af37;
-            margin-bottom: 1rem;
-        }
-        
-        .footer-col p {
-            color: #888;
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
-        
-        .footer-col ul {
-            list-style: none;
-        }
-        
-        .footer-col ul li {
-            margin-bottom: 0.5rem;
-        }
-        
-        .footer-col ul li a {
-            color: #888;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-col ul li a:hover {
-            color: #d4af37;
-        }
+        .footer-col h4 { color: var(--primary); margin-bottom: 1rem; }
+        .footer-col p { color: #888; font-size: 0.95rem; line-height: 1.8; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.5rem; }
+        .footer-col ul li a { color: #888; text-decoration: none; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: var(--primary); }
         
         .footer-bottom {
             border-top: 1px solid rgba(212, 175, 55, 0.1);
@@ -408,25 +340,43 @@
             font-size: 0.9rem;
         }
         
+        /* Mobile */
         @media (max-width: 768px) {
-            nav { display: none; }
+            nav { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-dark); padding: 1rem; gap: 1rem; }
+            nav.active { display: flex; }
+            .nav-toggle { display: block; }
             .hero h1 { font-size: 2rem; }
             .section-title { font-size: 1.8rem; }
-            .two-col-section { grid-template-columns: 1fr; gap: 2rem; }
+            .two-col { grid-template-columns: 1fr; gap: 2rem; }
             .cta-buttons { flex-direction: column; }
             .btn { width: 100%; }
         }
     </style>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "NexTrade Prime Indonesia",
+      "url": "https://nextradeprime.id",
+      "description": "Platform trading Forex, Emas & Crypto di MT5 untuk trader Indonesia"
+    }
+    </script>
 </head>
 <body>
-    <header>
+    <!-- Skip to main -->
+    <a href="#main" style="position:absolute;top:-40px;left:0;background:#000;color:#fff;padding:8px;text-decoration:none;z-index:100;">Skip to main content</a>
+    
+    <!-- Header -->
+    <header role="banner">
         <div class="container">
             <div class="header-content">
-                <div class="logo">
-                    <div class="logo-icon">₦</div>
-                    <div class="logo-text">NexTrade Prime</div>
-                </div>
-                <nav>
+                <a href="#" class="logo" aria-label="NexTrade Prime Indonesia Home">
+                    <div class="logo-icon" aria-hidden="true">₦</div>
+                    <span>NexTrade Prime</span>
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                <nav role="navigation" id="mainNav">
                     <a href="#features">Fitur</a>
                     <a href="#markets">Pasar</a>
                     <a href="#stats">Statistik</a>
@@ -436,167 +386,202 @@
         </div>
     </header>
     
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Kecepatan <span class="highlight">Pembayaran</span> Pertama</h1>
-                <p>Trading Forex, Emas, Indeks & Crypto di MT5. Spread 0.0 pips, leverage hingga 1:1000, minimum deposit $100. Penarikan instan tanpa biaya tersembunyi.</p>
-                
-                <div class="hero-features">
-                    <div class="hero-feature">
-                        <div class="value">0.0</div>
-                        <div>Spread</div>
-                    </div>
-                    <div class="hero-feature">
-                        <div class="value">1:1000</div>
-                        <div>Leverage</div>
-                    </div>
-                    <div class="hero-feature">
-                        <div class="value">$100</div>
-                        <div>Min Deposit</div>
-                    </div>
-                    <div class="hero-feature">
-                        <div class="value">30%</div>
-                        <div>Bonus Awal</div>
-                    </div>
-                </div>
-                
-                <div class="cta-buttons">
-                    <a href="#" class="btn btn-primary">Buka Akun Gratis</a>
-                    <a href="#" class="btn btn-secondary">Login</a>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section id="features">
-        <div class="container">
-            <div class="two-col-section">
-                <div class="content">
-                    <h2 class="section-title">Dibangun Untuk Pembayaran</h2>
-                    <p class="section-subtitle">Tiga komitmen yang membentuk setiap aspek NexTrade Prime — dari akun yang Anda buka hingga penarikan dana yang instan dan transparan.</p>
-                    <div style="display: grid; gap: 1.5rem;">
-                        <div>
-                            <h4 style="color: #d4af37; margin-bottom: 0.5rem;">Penarikan Instan</h4>
-                            <p style="color: #b8bcc4;">Proses verifikasi cepat dan dana tersedia dalam hitungan menit tanpa biaya tersembunyi.</p>
+    <!-- Main -->
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" aria-label="Penawaran utama platform">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Kecepatan <span class="highlight">Pembayaran</span> Pertama</h1>
+                    <p>Trading Forex, Emas, Indeks & Crypto di MT5. Spread 0.0 pips, leverage hingga 1:1000, minimum deposit $100.</p>
+                    
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <div class="value">0.0</div>
+                            <div>Spread</div>
                         </div>
-                        <div>
-                            <h4 style="color: #d4af37; margin-bottom: 0.5rem;">Aman & Terdaftar</h4>
-                            <p style="color: #b8bcc4;">Enkripsi enterprise, dana terpisah, dan compliance penuh untuk ketenangan Anda.</p>
+                        <div class="hero-feature">
+                            <div class="value">1:1000</div>
+                            <div>Leverage</div>
                         </div>
-                        <div>
-                            <h4 style="color: #d4af37; margin-bottom: 0.5rem;">Transparansi Total</h4>
-                            <p style="color: #b8bcc4;">Tidak ada spread tersembunyi atau biaya kejutan. Semua komponen biaya jelas terlihat.</p>
+                        <div class="hero-feature">
+                            <div class="value">$100</div>
+                            <div>Min Deposit</div>
+                        </div>
+                        <div class="hero-feature">
+                            <div class="value">30%</div>
+                            <div>Bonus Awal</div>
                         </div>
                     </div>
-                </div>
-                <div class="image" style="text-align: center; font-size: 5rem; color: rgba(212, 175, 55, 0.3);">
-                    ✓
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <section class="section-alt">
-        <div class="container">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Program Referral — Dapatkan Komisi Dua Kali</h2>
-            <div class="two-col-section">
-                <div class="image" style="text-align: center; font-size: 5rem; color: rgba(212, 175, 55, 0.3);">
-                    👥
-                </div>
-                <div class="content">
-                    <p class="section-subtitle">Program IB kami membayar volume rebate untuk setiap lot yang di-trade klien Anda. Tidak ada batas maksimal komisi — semakin banyak referral, semakin besar penghasilan Anda.</p>
-                    <ul style="list-style: none; color: #b8bcc4; line-height: 2;">
-                        <li>✓ Komisi seumur hidup per klien</li>
-                        <li>✓ Dashboard real-time tracking</li>
-                        <li>✓ Pembayaran otomatis setiap bulan</li>
-                        <li>✓ Support marketing lengkap</li>
-                    </ul>
+                    
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary">Buka Akun Gratis</a>
+                        <a href="#" class="btn btn-secondary">Login</a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-    
-    <section id="markets">
-        <div class="container">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 1rem;">Satu Akun. Setiap Pasar.</h2>
-            <p style="text-align: center; color: #b8bcc4; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">Trading semua instrumen dari satu akun MT5 profesional. Flip antara pasar kapan saja tanpa biaya tambahan.</p>
-            <div class="icon-grid">
-                <div class="icon-card">
-                    <div class="icon-card-icon">💱</div>
-                    <h4>Forex</h4>
-                    <p>50+ pairs dengan spread 0.0</p>
-                </div>
-                <div class="icon-card">
-                    <div class="icon-card-icon">🏆</div>
-                    <h4>Metals</h4>
-                    <p>Emas, Perak, Platinum</p>
-                </div>
-                <div class="icon-card">
-                    <div class="icon-card-icon">📈</div>
-                    <h4>Indices</h4>
-                    <p>US 500, DAX, NIKKEI</p>
-                </div>
-                <div class="icon-card">
-                    <div class="icon-card-icon">₿</div>
-                    <h4>Crypto</h4>
-                    <p>Bitcoin, Ethereum & altcoins</p>
-                </div>
-                <div class="icon-card">
-                    <div class="icon-card-icon">⚙️</div>
-                    <h4>Energies</h4>
-                    <p>Oil, Gas & commodities</p>
-                </div>
-                <div class="icon-card">
-                    <div class="icon-card-icon">⚡</div>
-                    <h4>Fast Execution</h4>
-                    <p>Eksekusi milidetik 24/5</p>
+        </section>
+        
+        <!-- Features -->
+        <section id="features" aria-label="Fitur utama">
+            <div class="container">
+                <div class="two-col">
+                    <div>
+                        <h2 class="section-title">Dibangun Untuk Pembayaran</h2>
+                        <p class="section-subtitle">Tiga komitmen yang membentuk setiap aspek NexTrade Prime.</p>
+                        <ul style="list-style:none;display:grid;gap:1.5rem;">
+                            <li>
+                                <h4 style="color:var(--primary);margin-bottom:0.5rem;">Penarikan Instan</h4>
+                                <p style="color:var(--text-muted);">Proses verifikasi cepat, dana tersedia dalam hitungan menit tanpa biaya.</p>
+                            </li>
+                            <li>
+                                <h4 style="color:var(--primary);margin-bottom:0.5rem;">Aman & Terdaftar</h4>
+                                <p style="color:var(--text-muted);">Enkripsi enterprise, dana terpisah, compliance penuh.</p>
+                            </li>
+                            <li>
+                                <h4 style="color:var(--primary);margin-bottom:0.5rem;">Transparansi Total</h4>
+                                <p style="color:var(--text-muted);">Tidak ada spread tersembunyi atau biaya kejutan.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="text-align:center;font-size:5rem;color:rgba(212,175,55,0.3);">✓</div>
                 </div>
             </div>
-        </div>
-    </section>
-    
-    <section class="section-alt" id="stats">
-        <div class="container">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Dipercaya Oleh Ribuan Trader</h2>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">50K+</div>
-                    <div class="stat-label">Trader Aktif</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">$2B+</div>
-                    <div class="stat-label">Volume Trading</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">0.0</div>
-                    <div class="stat-label">Spread Min (Pips)</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">1:1000</div>
-                    <div class="stat-label">Leverage Max</div>
+        </section>
+        
+        <!-- Referral -->
+        <section class="section-alt" aria-label="Program referral">
+            <div class="container">
+                <h2 class="section-title" style="text-align:center;margin-bottom:3rem;">Program Referral — Komisi Dua Kali</h2>
+                <div class="two-col">
+                    <div style="text-align:center;font-size:5rem;color:rgba(212,175,55,0.3);">👥</div>
+                    <div>
+                        <p class="section-subtitle">Ajak teman, dapatkan komisi seumur hidup per klien. Tanpa batas maksimal.</p>
+                        <ul style="list-style:none;color:var(--text-muted);line-height:2;">
+                            <li>✓ Komisi seumur hidup per klien</li>
+                            <li>✓ Dashboard real-time tracking</li>
+                            <li>✓ Pembayaran otomatis setiap bulan</li>
+                            <li>✓ Support marketing lengkap</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-    
-    <section class="cta-section">
-        <div class="container">
-            <h2>Mulai Trading Hari Ini</h2>
-            <p>Tiga langkah. Sebagian besar trader trading dalam satu jam.</p>
-            <div class="cta-buttons" style="justify-content: center;">
-                <a href="#" class="btn btn-primary">Buka Akun Live</a>
-                <a href="#" class="btn btn-secondary">Coba Demo</a>
+        </section>
+        
+        <!-- Markets -->
+        <section id="markets" aria-label="Pasar yang tersedia">
+            <div class="container">
+                <h2 class="section-title" style="text-align:center;margin-bottom:1rem;">Satu Akun. Setiap Pasar.</h2>
+                <p style="text-align:center;color:var(--text-muted);margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto;">Trading semua instrumen dari satu akun MT5 profesional.</p>
+                <div class="icon-grid">
+                    <div class="icon-card">
+                        <div class="icon-card-icon" aria-hidden="true">💱</div>
+                        <h4>Forex</h4>
+                        <p>50+ pairs dengan spread 0.0</p>
+                    </div>
+                    <div class="icon-card">
+                        <div class="icon-card-icon" aria-hidden="true">🏆</div>
+                        <h4>Metals</h4>
+                        <p>Emas, Perak, Platinum</p>
+                    </div>
+                    <div class="icon-card">
+                        <div class="icon-card-icon" aria-hidden="true">📈</div>
+                        <h4>Indices</h4>
+                        <p>US 500, DAX, NIKKEI</p>
+                    </div>
+                    <div class="icon-card">
+                        <div class="icon-card-icon" aria-hidden="true">₿</div>
+                        <h4>Crypto</h4>
+                        <p>Bitcoin, Ethereum & altcoins</p>
+                    </div>
+                    <div class="icon-card">
+                        <div class="icon-card-icon" aria-hidden="true">⚙️</div>
+                        <h4>Energies</h4>
+                        <p>Oil, Gas & commodities</p>
+                    </div>
+                    <div class="icon-card">
+                        <div class="icon-card-icon" aria-hidden="true">⚡</div>
+                        <h4>Fast Execution</h4>
+                        <p>Eksekusi milidetik 24/5</p>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+        
+        <!-- Stats -->
+        <section class="section-alt" id="stats" aria-label="Statistik platform">
+            <div class="container">
+                <h2 class="section-title" style="text-align:center;margin-bottom:3rem;">Dipercaya Ribuan Trader</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Trader Aktif</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$2B+</div>
+                        <div class="stat-label">Volume Trading</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0.0</div>
+                        <div class="stat-label">Spread Min (Pips)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1:1000</div>
+                        <div class="stat-label">Leverage Max</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ -->
+        <section aria-label="Pertanyaan umum">
+            <div class="container">
+                <h2 class="section-title" style="text-align:center;margin-bottom:3rem;">Pertanyaan Umum</h2>
+                <div style="max-width:600px;margin:0 auto;">
+                    <div class="faq-item active">
+                        <div class="faq-question">Apa itu NexTrade Prime?</div>
+                        <div class="faq-answer">Platform trading forex profesional dengan spread kompetitif, leverage tinggi, dan layanan 24/7.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Berapa minimum deposit?</div>
+                        <div class="faq-answer">Minimum deposit $100. Verifikasi akun selesai dalam hitungan menit.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Apa saja bonus?</div>
+                        <div class="faq-answer">Bonus deposit pertama 30%, rebate 10% untuk deposit berikutnya, swap-free minggu pertama.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Berapa waktu penarikan?</div>
+                        <div class="faq-answer">Penarikan instan dalam hitungan menit. Tidak ada biaya tersembunyi.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Platform apa yang digunakan?</div>
+                        <div class="faq-answer">MetaTrader 5 (MT5), platform trading profesional paling populer di dunia.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA -->
+        <section class="cta-section" aria-label="Panggilan tindakan akhir">
+            <div class="container">
+                <h2>Mulai Trading Hari Ini</h2>
+                <p>Tiga langkah. Sebagian besar trader trading dalam satu jam.</p>
+                <div class="cta-buttons" style="justify-content:center;">
+                    <a href="#" class="btn btn-primary">Buka Akun Live</a>
+                    <a href="#" class="btn btn-secondary">Coba Demo</a>
+                </div>
+            </div>
+        </section>
+    </main>
     
-    <footer>
+    <!-- Footer -->
+    <footer role="contentinfo">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
                     <h4>NexTrade Prime</h4>
-                    <p>Platform trading profesional untuk trader Indonesia. MT5, spread 0.0 pips, leverage 1:1000, penarikan instan. Dipercaya ribuan trader.</p>
+                    <p>Platform trading profesional untuk trader Indonesia. MT5, spread 0.0 pips, leverage 1:1000, penarikan instan.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Produk</h4>
@@ -623,13 +608,48 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; <span id="year"></span> NexTrade Prime Indonesia. Semua hak dilindungi. | Disclaimer: Trading melibatkan risiko tinggi.</p>
+                <p>&copy; <span id="year"></span> NexTrade Prime Indonesia. | <a href="#" style="color:#888;text-decoration:none;">Disclaimer</a></p>
             </div>
         </div>
     </footer>
     
     <script>
+        // Tahun dinamis
         document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Mobile nav toggle
+        document.getElementById('navToggle')?.addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            const isOpen = nav.classList.toggle('active');
+            this.setAttribute('aria-expanded', isOpen);
+        });
+        
+        // FAQ toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    if (i !== this) i.classList.remove('active');
+                });
+                this.classList.toggle('active');
+            });
+            item.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
     </script>
 </body>
 </html>
