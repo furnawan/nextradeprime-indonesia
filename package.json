@@ -1,0 +1,19 @@
+{
+  "name": "nextradeprime-indonesia",
+  "version": "1.0.0",
+  "description": "NexTrade Prime Indonesia - Forex & Emas Trading Landing Page",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'No build step needed'"
+  },
+  "keywords": [
+    "forex",
+    "trading",
+    "emas",
+    "mt5",
+    "landing-page"
+  ],
+  "author": "Furnawan",
+  "license": "PROPRIETARY"
+}
