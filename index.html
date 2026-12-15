@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" suppress-hydration-warning>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +7,9 @@
     <meta name="keywords" content="forex trading, emas, crypto, mt5, broker Indonesia, trading platform, spread 0 pips, bonus 30%">
     <title>NexTrade Prime Indonesia - Trading Forex & Emas MT5</title>
     
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
         * {
@@ -50,6 +49,24 @@
             }
         }
         
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+        
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             background: #0a0e27;
@@ -83,8 +100,28 @@
             gap: 2rem;
         }
         
-        .logo {
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
             font-size: 1.5rem;
+            color: #0a0e27;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .logo-text {
+            font-size: 1.3rem;
             font-weight: 900;
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, #d4af37, #f4d03f);
@@ -148,7 +185,7 @@
         
         /* Hero */
         .hero {
-            padding: 120px 0 80px;
+            padding: 140px 0 80px;
             background: linear-gradient(135deg, rgba(10, 14, 39, 1) 0%, rgba(26, 31, 58, 0.5) 50%, rgba(10, 14, 39, 1) 100%);
             position: relative;
             overflow: hidden;
@@ -173,10 +210,10 @@
         }
         
         .hero h1 {
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 900;
             font-family: 'Poppins', sans-serif;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             line-height: 1.1;
             color: #fff;
             animation: fadeInUp 0.8s ease-out;
@@ -190,12 +227,32 @@
         }
         
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             margin-bottom: 2.5rem;
             color: #b8bcc4;
-            max-width: 650px;
+            max-width: 700px;
             line-height: 1.8;
             animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+        
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.15s both;
+        }
+        
+        .hero-feature {
+            font-size: 0.95rem;
+            color: #d4af37;
+            font-weight: 600;
+        }
+        
+        .hero-feature .value {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fff;
         }
         
         .hero-cta {
@@ -242,10 +299,9 @@
             transform: translateY(-3px);
         }
         
-        /* Features */
-        .features {
+        /* Section */
+        .section {
             padding: 100px 0;
-            background: linear-gradient(180deg, #0f1333 0%, #0a0e27 100%);
         }
         
         .section-title {
@@ -262,9 +318,14 @@
             font-size: 1.1rem;
             color: #b8bcc4;
             margin-bottom: 4rem;
-            max-width: 600px;
+            max-width: 650px;
             margin-left: auto;
             margin-right: auto;
+        }
+        
+        /* Features Grid */
+        .features {
+            background: linear-gradient(180deg, #0f1333 0%, #0a0e27 100%);
         }
         
         .features-grid {
@@ -311,10 +372,52 @@
             line-height: 1.7;
         }
         
+        /* Markets */
+        .markets {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+        }
+        
+        .markets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .market-card {
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .market-card:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        
+        .market-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .market-card h4 {
+            color: #d4af37;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .market-card p {
+            font-size: 0.9rem;
+            color: #b8bcc4;
+        }
+        
         /* Stats */
         .stats {
-            padding: 100px 0;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+            background: linear-gradient(135deg, #1a1f3a 0%, #0a0e27 100%);
         }
         
         .stats-grid {
@@ -353,6 +456,43 @@
             color: #b8bcc4;
             font-size: 1rem;
             font-weight: 500;
+        }
+        
+        /* FAQ */
+        .faq {
+            background: #0a0e27;
+        }
+        
+        .faq-item {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 2rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #d4af37;
+            font-size: 1.1rem;
+        }
+        
+        .faq-answer {
+            color: #b8bcc4;
+            margin-top: 1rem;
+            line-height: 1.8;
+            display: none;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
         }
         
         /* CTA Section */
@@ -443,7 +583,7 @@
             }
             
             .hero h1 {
-                font-size: 2.2rem;
+                font-size: 2.5rem;
             }
             
             .hero p {
@@ -473,25 +613,50 @@
     </style>
 </head>
 <body>
+    <!-- Header -->
     <header>
         <div class="container">
             <div class="header-content">
-                <div class="logo">NexTrade Prime</div>
+                <div class="logo-container">
+                    <div class="logo-icon">₦</div>
+                    <div class="logo-text">NexTrade Prime</div>
+                </div>
                 <nav>
                     <a href="#features">Fitur</a>
-                    <a href="#stats">Statistik</a>
-                    <a href="#contact">Kontak</a>
+                    <a href="#markets">Pasar</a>
+                    <a href="#faq">FAQ</a>
                 </nav>
                 <a href="#" class="cta-header">Daftar Sekarang</a>
             </div>
         </div>
     </header>
     
+    <!-- Hero -->
     <section class="hero">
         <div class="container">
             <div class="hero-content">
                 <h1>Kecepatan <span class="highlight">Pembayaran</span> Di Atas Segalanya</h1>
-                <p>Trading Forex, Emas, Indeks & Crypto di MT5. Spread 0.0 pips, leverage hingga 1:1000, minimum deposit $100.</p>
+                <p>Trading Forex, Emas, Indeks & Crypto di MT5. Spread 0.0 pips, leverage hingga 1:1000, minimum deposit $100. Penarikan instan tanpa komisi tersembunyi.</p>
+                
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <div class="value">0.0</div>
+                        <div>Spread Pips</div>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="value">1:1000</div>
+                        <div>Leverage Max</div>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="value">$100</div>
+                        <div>Deposit Min</div>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="value">30%</div>
+                        <div>Bonus Awal</div>
+                    </div>
+                </div>
+                
                 <div class="hero-cta">
                     <a href="#" class="btn btn-primary">Buka Akun Gratis</a>
                     <a href="#" class="btn btn-secondary">Login Akun</a>
@@ -500,10 +665,11 @@
         </div>
     </section>
     
-    <section class="features" id="features">
+    <!-- Features -->
+    <section class="features section" id="features">
         <div class="container">
             <h2 class="section-title">Mengapa NexTrade Prime?</h2>
-            <p class="section-subtitle">Platform trading profesional dengan fitur unggulan untuk trader Indonesia</p>
+            <p class="section-subtitle">Platform trading profesional dengan fitur unggulan terlengkap untuk trader Indonesia</p>
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">⚡</div>
@@ -513,33 +679,74 @@
                 <div class="feature-card">
                     <div class="feature-icon">💰</div>
                     <h3>Bonus Menarik</h3>
-                    <p>Dapatkan bonus deposit pertama hingga 30% dan rebate 10% untuk setiap deposit berikutnya. Tanpa syarat rumit.</p>
+                    <p>Dapatkan bonus deposit pertama hingga 30%, rebate 10% untuk deposit berikutnya, dan swap-free minggu pertama.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🔒</div>
                     <h3>Aman & Terdaftar</h3>
-                    <p>Platform trading berlisensi dengan enkripsi tingkat enterprise dan proteksi dana klien yang terjamin dan terpisah.</p>
+                    <p>Platform trading berlisensi dengan enkripsi tingkat enterprise, proteksi dana terpisah, dan compliance internasional.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📱</div>
                     <h3>MT5 Pro Platform</h3>
-                    <p>Akses MetaTrader 5 dengan tools analisis canggih, signal real-time, dan copy trading otomatis untuk trader profesional.</p>
+                    <p>MetaTrader 5 dengan tools analisis canggih, signal real-time, copy trading, dan eksekusi super cepat 24/5.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🌍</div>
                     <h3>Trading 24/5</h3>
-                    <p>Buka posisi kapan saja pada pasar forex, emas, indeks, dan cryptocurrency dengan spread kompetitif dari 0.0 pips.</p>
+                    <p>Akses pasar global forex, emas, indeks, crypto, dan energies dengan spread kompetitif dari 0.0 pips.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">👥</div>
                     <h3>Program Referral</h3>
-                    <p>Ajak teman dan dapatkan komisi seumur hidup. Tanpa batas maksimal referral yang bisa Anda buat di platform.</p>
+                    <p>Ajak teman dan dapatkan komisi seumur hidup. Tanpa batas maksimal referral yang bisa Anda buat.</p>
                 </div>
             </div>
         </div>
     </section>
     
-    <section class="stats" id="stats">
+    <!-- Markets -->
+    <section class="markets section" id="markets">
+        <div class="container">
+            <h2 class="section-title">One Account. Every Market.</h2>
+            <p class="section-subtitle">Akses semua pasar dari satu akun profesional</p>
+            <div class="markets-grid">
+                <div class="market-card">
+                    <div class="market-icon">💱</div>
+                    <h4>Forex</h4>
+                    <p>50+ pairs dengan spread 0.0 pips</p>
+                </div>
+                <div class="market-card">
+                    <div class="market-icon">🏆</div>
+                    <h4>Metals</h4>
+                    <p>Emas, Perak & Platinum</p>
+                </div>
+                <div class="market-card">
+                    <div class="market-icon">📈</div>
+                    <h4>Indices</h4>
+                    <p>US 500, DAX, NIKKEI & lebih</p>
+                </div>
+                <div class="market-card">
+                    <div class="market-icon">₿</div>
+                    <h4>Crypto</h4>
+                    <p>Bitcoin, Ethereum & altcoins</p>
+                </div>
+                <div class="market-card">
+                    <div class="market-icon">⚙️</div>
+                    <h4>Energies</h4>
+                    <p>Oil, Gas & commodities</p>
+                </div>
+                <div class="market-card">
+                    <div class="market-icon">🎯</div>
+                    <h4>Tight Spreads</h4>
+                    <p>Eksekusi cepat & transparan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats -->
+    <section class="stats section">
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-card">
@@ -562,6 +769,40 @@
         </div>
     </section>
     
+    <!-- FAQ -->
+    <section class="faq section" id="faq">
+        <div class="container">
+            <h2 class="section-title">Pertanyaan Umum</h2>
+            <p class="section-subtitle">Jawaban untuk pertanyaan yang paling sering diajukan</p>
+            
+            <div class="faq-item active">
+                <div class="faq-question">Apa itu NexTrade Prime?</div>
+                <div class="faq-answer">NexTrade Prime adalah platform trading forex profesional yang menyediakan akses ke pasar global dengan spread kompetitif, leverage tinggi, dan layanan pelanggan 24/7. Kami fokus pada kecepatan pembayaran dan transparansi.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Berapa minimum deposit untuk memulai?</div>
+                <div class="faq-answer">Minimum deposit di NexTrade Prime adalah $100. Anda bisa mulai trading setelah verifikasi akun selesai dalam hitungan menit.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Apa saja bonus yang tersedia?</div>
+                <div class="faq-answer">Kami menawarkan bonus deposit pertama hingga 30%, rebate 10% untuk deposit selanjutnya, dan swap-free untuk minggu pertama. Semua bonus bisa langsung digunakan untuk trading.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Berapa lama waktu penarikan dana?</div>
+                <div class="faq-answer">Penarikan dana di NexTrade Prime diproses instan dalam hitungan menit. Tidak ada biaya tersembunyi dan semua dana diasuransikan terpisah dari aset perusahaan.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Apa platform trading yang digunakan?</div>
+                <div class="faq-answer">Kami menggunakan MetaTrader 5 (MT5), platform trading profesional yang paling populer di dunia dengan fitur analisis canggih dan eksekusi super cepat.</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
             <h2>Siap Mulai Trading?</h2>
@@ -573,24 +814,25 @@
         </div>
     </section>
     
+    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-col">
                     <h4>NexTrade Prime</h4>
-                    <p>Platform trading terpercaya untuk trader Indonesia dengan teknologi MT5 terbaik, spread 0.0 pips, dan leverage hingga 1:1000.</p>
+                    <p>Platform trading terpercaya untuk trader Indonesia dengan teknologi MT5, spread 0.0 pips, leverage 1:1000, dan penarikan instan tanpa komisi.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Link Cepat</h4>
+                    <h4>Produk</h4>
                     <ul>
-                        <li><a href="#">Tentang Kami</a></li>
                         <li><a href="#">Platform MT5</a></li>
-                        <li><a href="#">Tutorial Trading</a></li>
-                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Account Types</a></li>
+                        <li><a href="#">Trading Tools</a></li>
+                        <li><a href="#">Mobile App</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Dukungan</h4>
+                    <h4>Support</h4>
                     <ul>
                         <li><a href="#">Hub Kontak</a></li>
                         <li><a href="#">Kebijakan Privasi</a></li>
@@ -605,9 +847,25 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 NexTrade Prime Indonesia. Semua hak dilindungi. | Disclaimer: Trading melibatkan risiko tinggi. Baca Syarat & Ketentuan.</p>
+                <p>&copy; <span id="year"></span> NexTrade Prime Indonesia. Semua hak dilindungi. | Disclaimer: Trading melibatkan risiko tinggi.</p>
             </div>
         </div>
     </footer>
+    
+    <script>
+        // Tahun dinamis
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // FAQ toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Close other items
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    if (i !== this) i.classList.remove('active');
+                });
+                this.classList.toggle('active');
+            });
+        });
+    </script>
 </body>
 </html>
