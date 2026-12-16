@@ -5,7 +5,10 @@
   "main": "index.html",
   "scripts": {
     "dev": "python3 -m http.server 8000",
-    "build": "echo 'No build step needed'"
+    "build": "echo 'No build step needed'",
+    "deploy": "wrangler pages deploy . --project-name nextradeprime-indonesia --branch main",
+    "lighthouse": "lighthouse https://nextradeprime-indonesia.pages.dev --view",
+    "test": "echo 'QA tests ready'"
   },
   "keywords": [
     "forex",
